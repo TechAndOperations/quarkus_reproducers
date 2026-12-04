@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>repro</groupId>
+        <artifactId>quarkus-maven-plugin-duplicate-metadata-deploy</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+    <!-- plain jar: loading quarkus-maven-plugin as a build extension is enough, no goal is executed -->
+    <artifactId>app</artifactId>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>io.quarkus</groupId>
+                <artifactId>quarkus-maven-plugin</artifactId>
+                <version>${quarkus.version}</version>
+                <extensions>true</extensions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <!-- workaround: keep quarkus-bootstrap-maven4-resolver out of the extension realm -->
+            <id>exclude-maven4-resolver</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>io.quarkus</groupId>
+                        <artifactId>quarkus-maven-plugin</artifactId>
+                        <version>${quarkus.version}</version>
+                        <extensions>true</extensions>
+                        <dependencies>
+                            <dependency>
+                                <groupId>io.quarkus</groupId>
+                                <artifactId>quarkus-bootstrap-maven-resolver</artifactId>
+                                <version>${quarkus.version}</version>
+                                <exclusions>
+                                    <exclusion>
+                                        <groupId>io.quarkus</groupId>
+                                        <artifactId>quarkus-bootstrap-maven4-resolver</artifactId>
+                                    </exclusion>
+                                </exclusions>
+                            </dependency>
+                        </dependencies>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
