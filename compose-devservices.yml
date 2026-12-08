@@ -1,0 +1,9 @@
+services:
+  artemis:
+    image: arkmq-org/arkmq-org-broker:artemis.2.57.0
+    ports:
+      - "61616"
+    environment:
+      AMQ_USER: admin
+      AMQ_PASSWORD: admin
+      AMQ_EXTRA_ARGS: --no-autotune --mapped --no-fsync --java-options=-Dbrokerconfig.maxDiskUsage=-1
